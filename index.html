@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <style>
+        body{
+            font-family:Arial;
+            text-align:center;
+            margin-top:100px;
+        }
+
+        input{
+            display:block;
+            margin:10px auto;
+            padding:10px;
+            width:250px;
+        }
+
+        button{
+            padding:10px 20px;
+        }
+
+        #hello{
+            display:none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="loginBox">
+    <h2>Login</h2>
+
+    <input type="text" id="user" placeholder="Username">
+
+    <input type="password" id="pass" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+</div>
+
+<div id="hello">
+    <h1>Hello!</h1>
+</div>
+
+<script>
+async function login() {
+
+    const username = document.getElementById("user").value;
+    const password = document.getElementById("pass").value;
+
+    const response = await fetch("/api/login", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            username,
+            password
+        })
+    });
+
+    const result = await response.json();
+
+    if(result.success){
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("hello").style.display = "block";
+    }
+    else{
+        alert("Invalid login");
+    }
+}
+</script>
+
+</body>
+</html>
